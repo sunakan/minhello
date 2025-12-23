@@ -1,0 +1,12 @@
+---
+
+services:
+  amd64:
+    build:
+      context: .
+      dockerfile: Dockerfile.amd64
+
+  arm64:
+    build:
+      context: .
+      dockerfile: Dockerfile.arm64

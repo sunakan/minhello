@@ -1,0 +1,13 @@
+FROM --platform=linux/arm64 debian:bookworm-slim AS build
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends binutils \
+ && rm -rf /var/lib/apt/lists/*
+WORKDIR /src
+COPY hello-arm64.s .
+RUN as -o hello.o hello-arm64.s \
+ && ld -o hello hello.o \
+ && strip -s hello
+
+FROM scratch
+COPY --from=build /src/hello /hello
+ENTRYPOINT ["/hello"]
